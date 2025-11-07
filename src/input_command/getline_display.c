@@ -13,6 +13,10 @@
 #include <unistd.h>
 #include "my.h"
 
+/**
+ * Inserts a character into a string buffer at a specific index,
+ * reallocating memory to make space for the new character.
+ */
 static char *add_to_buff(char *buff, char new_char, int char_index)
 {
     char *new_buff = calloc(strlen(buff) + 2, 1);
@@ -28,6 +32,10 @@ static char *add_to_buff(char *buff, char new_char, int char_index)
     return new_buff;
 }
 
+/**
+ * Removes a character from the string buffer at a specific index
+ and reallocates a smaller buffer.
+ */
 static char *remove_from_buff(char *buff, int char_index)
 {
     char *new_buff = calloc(strlen(buff) + 1, 1);
@@ -42,6 +50,10 @@ static char *remove_from_buff(char *buff, int char_index)
     return new_buff;
 }
 
+/**
+Handles escape sequences (like arrow keys)
+by calling the appropriate directional handler function.
+*/
 int handle_escape(char c, char *input, int *char_index, bool *escape_sequence)
 {
     switch (c) {
@@ -57,6 +69,32 @@ int handle_escape(char c, char *input, int *char_index, bool *escape_sequence)
     return 0;
 }
 
+/**
+this func handles normal inputes (i.e. text characters)
+
+tabs break this logic, so for now they are replaced by 4 spaces
+*/
+int normal_input(char c,
+    char **input, int *char_index, bool *escape_sequence)
+{
+    switch (c) {
+        case '\t':
+            for (int i = 0; i < 4; i++) {
+                *input = add_to_buff(*input, ' ', *char_index);
+                (*char_index)++;
+            }
+            break;
+        default:
+            *input = add_to_buff(*input, c, *char_index);
+            (*char_index)++;
+    }
+    return 1;
+}
+
+/**
+Processes each character input by the user,
+managing normal characters, delete/backspace, and escape sequences.
+*/
 int handle_char(char c, char **input, int *char_index, bool *escape_sequence)
 {
     if (c == ESC)
@@ -69,14 +107,15 @@ int handle_char(char c, char **input, int *char_index, bool *escape_sequence)
             *input = remove_from_buff(*input, *char_index);
             return -1;
         }
-    } else {
-        *input = add_to_buff(*input, c, *char_index);
-        (*char_index)++;
-        return 1;
-    }
+    } else
+        return normal_input(c, input, char_index, escape_sequence);
     return 0;
 }
 
+/**
+Disables canonical mode and echo on the terminal so input
+can be handled character by character, then prints the prompt.
+*/
 static void set_terminal_settings(void)
 {
     struct termios attr;
@@ -89,6 +128,10 @@ static void set_terminal_settings(void)
     tcsetattr(STDIN_FILENO, TCSANOW, &attr);
 }
 
+/**
+Refreshes the visible input line in the terminal after
+every change (insertion or deletion), repositioning the cursor as needed.
+*/
 static int display_input(char *input, int char_change, int char_index,
     int prev_length)
 {
@@ -114,6 +157,10 @@ static int display_input(char *input, int char_change, int char_index,
     return input_len;
 }
 
+/**
+Handles end-of-input events (Enter, EOF, Ctrl+D),
+freeing or returning the input string depending on what was pressed.
+*/
 static char *text_disruption(char current_char, char *input)
 {
     if (!isatty(STDIN_FILENO) && current_char == -1) {
@@ -132,6 +179,11 @@ static char *text_disruption(char current_char, char *input)
     return strdup("\n");
 }
 
+/**
+Main function that reads user input in real time,
+processes key presses, updates display, and returns
+the final input string when the user presses Enter.
+*/
 char *get_input(void)
 {
     int prev_length = -1;
