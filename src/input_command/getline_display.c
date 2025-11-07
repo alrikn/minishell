@@ -83,7 +83,7 @@ int normal_input(char c,
                 *input = add_to_buff(*input, ' ', *char_index);
                 (*char_index)++;
             }
-            break;
+            return 4;
         default:
             *input = add_to_buff(*input, c, *char_index);
             (*char_index)++;
