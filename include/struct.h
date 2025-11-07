@@ -43,15 +43,15 @@ typedef struct argv {
 } argv_t;
 
 typedef enum {
-    OP_SEMICOLON,
-    OP_AND,
-    OP_OR,
-    OP_LSHIFT,
-    OP_LAPPEND,
-    OP_RSHIFT,
-    OP_RAPPEND,
-    OP_PIPE,
-    OP_BG_S,
+    OP_SEMICOLON, //;
+    OP_AND, // &&
+    OP_OR, // ||
+    OP_LSHIFT, // <
+    OP_LAPPEND, // <<
+    OP_RSHIFT, // >
+    OP_RAPPEND, // >>
+    OP_PIPE, // |
+    OP_BG_S, // &
     OP_PAREN, // ()
     OP_NONE
 } operator_list_t;

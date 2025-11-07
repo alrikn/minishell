@@ -95,6 +95,9 @@ static tree_t *make_branch_node(tree_t *node, argv_t *argv_struct,
 /*
 ** if its true that means we have nothing to skip
 ** if false we do have stuff to skip so continue as usual
+** 1 year later: by skip i mean that the contents of parentheses
+** are handled separately, so everything is send to another func,
+** and the conetents are made in tree syntax
 */
 static bool skip_decision(tree_t *node, char **argv, int *j)
 {
@@ -108,8 +111,12 @@ static bool skip_decision(tree_t *node, char **argv, int *j)
 }
 
 /*
-** goes gfrom last to first
+** goes from last to first
 ** if there it returns true that means thers is nothing but parenthes
+** 1 year later: since we start from the right to left
+** if we detect a left parenthesis it means smth is wrong.
+** (because we start from right)
+** if its true, it means that this entire thing is just a parenthesis
 */
 static bool last_pos_update(int *last_pos, argv_t *argv_struct,
     const char *tar_sym, tree_t *node)
@@ -136,6 +143,7 @@ static bool last_pos_update(int *last_pos, argv_t *argv_struct,
 
 /*
 ** the last returns leaf nodes and the middle return for branch nodes
+** if parent (parenthesis) is false, it means this thing is just par
 */
 tree_t *recursive_parse(argv_t *av_stru)
 {
