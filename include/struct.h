@@ -35,6 +35,7 @@ extern const inhibitor_t MY_INHIBITORS[];
 
 /*
 ** this to keep track of what to ignore and what not to
+** the value at the index of type is the type of the index of argv
 */
 typedef struct argv {
     char **argv;

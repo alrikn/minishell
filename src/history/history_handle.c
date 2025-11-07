@@ -12,6 +12,8 @@
 
 /*
 ** we go through every single index until there is no longer anything to replac
+** 1 year later: it has been so very long since i touched this func,
+** i genuinely hav 0 clue what it does
 */
 void history_replace_all(core_t *core, argv_t *argv_struct)
 {

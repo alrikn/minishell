@@ -164,6 +164,8 @@ tree_t *recursive_parse(argv_t *av_stru)
 /*
  ** i assume that everything is already organized in argv and argc
  and that argv is malloced
+ ** by far the most fun func in this entire codebase.
+ ** makes the syntax tree
 */
 tree_t *tree_parser(core_t *core, argv_t *argv_struct)
 {

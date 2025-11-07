@@ -108,6 +108,9 @@ tree_t *deal_with_paren(tree_t *node, argv_t *argv_struc, int last_pos)
 
 /*
 ** returns true if there is an error (also handles the error printing)
+** this func only handles the ( and the )
+** also, it is somehat flimsy with types
+** TODO: fix types
 */
 bool entrenchment_error_finder(core_t *core, char **argv)
 {

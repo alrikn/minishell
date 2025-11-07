@@ -17,6 +17,11 @@ static bool is_space(char letter)
     return (letter == ' ' || letter == '\t' || letter == '\n');
 }
 
+/**
+meta character can be condidered as redirectors,
+by which i mean that each meta character will be responsible for
+making a new node in the syntax tree
+*/
 static bool is_metacharacter(char c)
 {
     if (c == '<' || c == '>' || c == '|' || c == '&' || c == ';' ||
@@ -88,6 +93,9 @@ static int count_words(char const *str)
     return num_words;
 }
 
+/**
+** this is where the root of the type detection appears
+*/
 static char **extract_words(char const *str, char **array, argv_t *argv_struct)
 {
     int i = 0;

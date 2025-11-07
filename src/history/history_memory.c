@@ -10,6 +10,14 @@
 #include <stdio.h>
 #include <string.h>
 
+/**
+** its been so long since i touched this codebase,
+but i'm pretty sure there is a bug in it,
+as when it copies stuff in the ghistory list,
+it forgets to add the inhibitors, leading to weird behaviour
+this is a relatively simple fix,
+but i am not sure the fix should be here or somewhere else
+*/
 static hist_list_t *create_node(char **argv_str, FILE *file)
 {
     hist_list_t *new_node = malloc(sizeof(hist_list_t));

@@ -65,6 +65,8 @@ void metacharacter_handle(const char *str, int *i,
 
 /*
 ** asssuming we are already on a inhibitor
+** this updates the type at corresponding index.
+** it also moves forward the word index
 */
 void inhibitor_handle(const char *str, int *i, argv_t *argv_struct,
     int *word_index)

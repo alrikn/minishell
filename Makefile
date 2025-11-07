@@ -93,7 +93,7 @@ SRC = ./main.c \
 TEST_SRC = $(SRC) \
 	./unit_tests/unit_test_minishell.c
 
-CC = gcc
+CC = clang
 OBJ = $(SRC:.c=.o)
 CFLAGS = -Wall -g
 INCLUDE_PATH = ./include/
